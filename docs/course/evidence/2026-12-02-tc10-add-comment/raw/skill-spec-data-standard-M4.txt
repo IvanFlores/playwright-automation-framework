@@ -1,0 +1,25 @@
+Run 2 · Stage 4 Assert · spec-data-standard M4 Deterministic Data & Value Assertions
+Date: 2026-12-02 · Scope: TC10 spec + data it imports
+
+Expected-value sources (M4 table):
+  step 1  title            → createdArticle.title             (data the test created)
+  step 2  field value ""   → empty initial state of the panel (absence, not a data value — not R7)
+  step 3  field value      → commentBody = buildComment(...).body (factory)
+  step 4  status           → commentsData.createdStatus        (dataset)
+          body / article_id→ commentBody / String(createdArticle.id) (created data; type observed in run-first.txt)
+          alert            → commentsData.createdMessage       (dataset, from page source)
+  step 5  text / author    → commentBody / fullName(workerUser) (created data + product rule in users.data.ts)
+
+[spec-data-standard] ERROR — DATA_OUTSIDE_SPEC (R7, M2)
+File:  tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts
+Line:  43
+Issue: Literal expected value `201` for the POST status in the spec.
+Fix:   Moved to commentsData.createdStatus in src/data/comments.data.ts | AUTO-APPLIED
+
+R13 ✅ every data-bearing assertion is exact (toHaveText / toHaveValue / toBe) on the field's own locator
+R14 ✅ no unowned content asserted (only the comment and article this test created)
+R11 ✅ tags @regression @mutates-data
+
+[spec-data-standard] REVIEW COMPLETE
+Violations: 1 (1 ERROR · 0 WARNING) — auto-applied 1 · manual 0 · pending 0
+[spec-data-standard] ✅ Nothing pending.

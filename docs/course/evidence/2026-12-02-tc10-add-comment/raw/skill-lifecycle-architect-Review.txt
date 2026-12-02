@@ -1,0 +1,24 @@
+Run 2 · Stage 2/4 · lifecycle-architect Review (after implementation)
+Date: 2026-12-02 · Files: src/fixtures/index.ts · src/api/models/comment.model.ts ·
+      src/ui/pages/ArticlePage.ts (endpoint use) · tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts
+
+R1  ✅ ApiClient remains the only APIRequestContext caller (page.waitForResponse / page.on('response')
+       observe the browser's own request; they are not API calls)
+R2  ✅ CommentsEndpoints.base used in cleanComments (index.ts) and saveComment (ArticlePage.ts); no '/api/…' literal
+R3  ✅ CommentController(ApiClient)
+R4  ✅ cleanComments deletes every id recorded from POST /api/comments 201 after use(), also when the
+       test failed (verified: run-first.txt failed at step 4 and GET /api/comments for the article
+       returned [] afterwards)
+R6  ✅ Comment model stays in src/api/models; `article_id` widened to `number | string` (observed type)
+R7  ✅ the spec creates/deletes nothing; `void cleanComments` only requests the postcondition
+R8  ✅ cleanComments (clean<Resource>, provides CommentController) · signedInArticlePage (page fixture)
+R10 ➖ N/A — GAD tokens are stateless; a UI login does not invalidate workerUser.token
+R11 ✅ unchanged
+
+[lifecycle-architect] REVIEW COMPLETE
+─────────────────────────────────────────────
+Files scanned:      4
+Violations found:   0  (ERROR: 0 · WARNING: 0)
+Auto-applied:       0
+Manual fixes:       none
+[lifecycle-architect] ✅ Lifecycle layer compliant.

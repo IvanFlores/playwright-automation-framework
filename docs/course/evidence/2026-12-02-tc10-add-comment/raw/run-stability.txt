@@ -1,0 +1,12 @@
+$ npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --repeat-each=5 --workers=4 --retries=0 --trace=retain-on-failure
+
+Running 5 tests using 4 workers
+
+  ok 3 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (5.8s)
+  ok 4 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (5.6s)
+  ok 1 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (5.8s)
+  ok 2 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (5.9s)
+  ok 5 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (2.3s)
+
+  5 passed (11.6s)
+exit=0

@@ -1,0 +1,49 @@
+Run 1 · Stage 1d · Feasibility (read-only) — TC10
+Date: 2026-12-02 · Site: GAD at BASE_URL=http://localhost:3001 (local)
+Method: HTTP GET of page source / public GET endpoints only. No login, no form submitted.
+
+Critical step                         | Source observed (2026-12-02)                                   | Blocker?       | Result
+--------------------------------------|----------------------------------------------------------------|----------------|-----------
+P3 sign in as {user}                  | GET /login/ : plain <form action="/process_login" method="post">| none           | Automatable
+                                      | with username/password inputs and #loginButton; no captcha,    |                |
+                                      | recaptcha or iframe in the source (grep captcha → 0 matches)   |                |
+1 Open article page                   | GET /article.html?id=1 → 200; public page                       | none           | Automatable
+1 "Add Comment" button                | /js/header.js: articleAdditionalMenu (#add-new-comment) and     | none (needs a  | Automatable
+                                      | articleAdditionalMenuOnPage (#add-new), both "Add Comment",     | scoped locator)|
+                                      | rendered `disabled`, enabled by attachEventHandlers() only when |                |
+                                      | the `id` cookie exists (getId()) → only for a signed-in user    |                |
+2 "Add New Comment" panel             | article.html static <section class="add-new-panel">: <h2>Add New| none           | Automatable
+                                      | Comment</h2>, <textarea id="body">, Save / Cancel buttons       |                |
+4 Save → confirmation                 | /js/article.js issueCommentPostRequest → POST ../../api/comments;| none           | Automatable
+                                      | showResponseOnCreate: 201 → "Comment was created", else "Comment|                |
+                                      | was not created" in [data-testid="alert-popup"]                 |                |
+4 capture {commentId}                 | POST /api/comments responds with the created comment (TC9 uses  | none           | Automatable
+                                      | the same endpoint via API: CommentController.create returns id) | (response wait)|
+5 Reload and read the card            | getCommentHTML: card .comment-container with #gotoComment<id>,  | none           | Automatable
+                                      | "author:" / "comment:" label + span pairs (same as TC9)        |                |
+Cleanup                               | DELETE /api/comments/{id} with the author's token (TC9 fixture) | none           | Automatable
+
+Bot protection / iframes / third-party widgets / file downloads: none found on the pages of the flow.
+Tokens: GAD issues stateless JWTs (helpers/jwtauth.js createToken in the GAD repo); a UI login does
+not invalidate the worker's API token.
+
+Product risk found (not a blocker): handleCommentCreate() calls
+issueCommentPostRequest(data, issueGetRequest(article_id)) — the list refresh starts before the POST
+resolves, so the new comment may be missing until the page is reloaded.
+
+Automation decision: TC10 — Automatable.
+
+── Gate A resolution (user decision: allow one login observation) ─────────────────
+Date: 2026-12-02 · Method: read-only Playwright script (scratchpad observe-author.cjs), signed in
+through the UI with the seeded TEST_USERNAME account from .env (credentials not printed). No data
+created. Output copied verbatim:
+
+signed in; url path = /welcome
+GET /api/comments?article_id=1 → 6 comments
+signed-in view: comment 1 author="Daryl Parisian" · GET /api/users/3 (signed in) firstname="Daryl" lastname="Parisian"
+signed-in view: comment 2 author="Moses Armstrong" · GET /api/users/1 (signed in) firstname="Moses" lastname="Armstrong"
+signed-in view: comment 13 author="Daryl Parisian" · GET /api/users/3 (signed in) firstname="Daryl" lastname="Parisian"
+anonymous view: GET /api/users/3 firstname="Daryl" lastname="****"
+
+Result: TBD-1 resolved — a signed-in viewer sees the author as "{firstname} {lastname}";
+an anonymous viewer sees "{firstname} ****". observed 2026-12-02.

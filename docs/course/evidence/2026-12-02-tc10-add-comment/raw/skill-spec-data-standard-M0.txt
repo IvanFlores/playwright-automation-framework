@@ -1,0 +1,49 @@
+Run 2 · Stage 2 Arrange · spec-data-standard M0 Maturity Assessment (read-only)
+Date: 2026-12-02 · Scope: TC10 handoff (docs/test-cases/gad/comments-test-cases.md) + the fixtures/data it reuses
+Input consumed (quoted from the handoff): fixtures { identity: workerUser, state: [createdArticle,
+cleanComments], page: signedInArticlePage } · data [user, articleTitle, commentBody, commentAuthor,
+createdMessage] · captured [commentId]
+
+[spec-data-standard] MATURITY ASSESSMENT
+─────────────────────────────────────────
+Resolved: data=src/data · config=src/config/Env.ts · fixtures=src/fixtures/index.ts · api=src/api
+Site: GAD (scope: TC10)   Level: 3 — Isolated (planned 4 once the UI-created comment is cleaned by id)
+  Data inventory:  2 reference · 1 environment · 4 transactional · 1 secret · 0 simulated
+    reference      commentAuthor (derived: {firstname} {lastname} of workerUser) · createdMessage ("Comment was created")
+    environment    prefix (Env.testDataPrefix)
+    transactional  user (workerUser, worker scope, reused) · article (createdArticle, test scope, reused)
+                   · commentBody (buildComment(...).body, test scope, reused factory) · commentId (captured from POST 201)
+    secret         workerUser.password (generated per run, never written to the repo)
+  Blockers to level 4:
+    - The comment is created by the UI (behaviour under test), so no created<Resource> fixture owns
+      its teardown yet → M1 / R12 (scoped cleanup by id) + lifecycle-architect R4
+    - Handoff P3 signs in through the UI as workerUser while workerUser already holds an API token
+      for the same identity → M1 / R15 (see violation block below) — CONFLICT for Gate B
+Recommended next mode: M1
+
+[spec-data-standard] ERROR — SINGLE_SESSION_PER_IDENTITY (R15, M1)
+File:  src/fixtures/index.ts (planned fixture signedInArticlePage)
+Line:  — (not written yet)
+Issue: Within TC10, workerUser logs in through the API (worker setup) and signedInArticlePage would
+       log the same identity in again through the UI form.
+Fix:   Either (a) keep the UI login and justify it (GAD facts: "a new login returns a new token and
+       older tokens stay valid"; the UI login is part of the user flow), or (b) reuse workerUser's
+       token by injecting GAD's session cookies into the browser context. Decision needed at Gate B.
+       [NOT APPLIED (report-only)]
+
+[spec-data-standard] ERROR — SCOPED_AND_GUARDED_CLEANUP (R12, M1·M3)
+File:  src/fixtures/index.ts (planned fixture cleanComments)
+Line:  — (not written yet)
+Issue: The comment created by the "Save" click has no teardown; deleting "all comments of the
+       article" would be scoped only indirectly (GAD reuses article ids and does not cascade deletes,
+       so an orphan comment from an earlier run could be deleted or break a clean-state check).
+Fix:   Delete exactly the ids returned by POST /api/comments during the test. [NOT APPLIED (report-only)]
+
+Checks passed for the planned data: R2 (buildComment / buildArticle / buildUser use
+prefix + parallelIndex + timestamp + random) · R3 (qa_ prefix) · R9 (Env only) · R10 (no seeded ids:
+the article is created per test) · R11 (handoff tags @mutates-data) · R13 (oracles from the created
+data and the derived author).
+
+[spec-data-standard] REVIEW COMPLETE
+Violations: 2 (2 ERROR · 0 WARNING) — auto-applied 0 · manual 2 · pending 2
+[spec-data-standard] ⚠️ 2 pending.

@@ -1,0 +1,41 @@
+Run 2 · Stage 3b Act · ui-locator-wait-standard M1–M5 (review + fix) on the TC10 code
+Date: 2026-12-02 · Files: src/ui/pages/ArticlePage.ts · src/fixtures/index.ts (signedInArticlePage, cleanComments)
+          · tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts
+Input consumed: Gate L table confirmed by the student (page "Add Comment" button scoped to
+#containerCommentsQuickMenu; heading by role; textbox/Save scoped to .add-new-panel; alert by test id).
+
+M1 Locator strategy (R1–R4)
+  R1 ✅ alert → getByTestId('alert-popup') (tier 1, contract present on the element)
+  R1 ✅ addCommentButton / newCommentHeading / commentInput / saveCommentButton → getByRole (contract
+        attribute absent on these elements → semantic order, role first)
+  R2 ✅ 3 new CSS scopes carry `// locator:` reasons (ArticlePage.ts:26, :40, :100)
+  R3 ✅ #containerCommentsQuickMenu and .add-new-panel are static, hand-written names (no digits/hash)
+  R4 ✅ every role name / test id / container was observed in the DOM (raw/skill-ui-locator-wait-standard-M0.txt)
+
+[ui-locator-wait-standard] WARNING — JUSTIFIED_CSS_XPATH (M1)   ← markup request, not a code defect
+File:  src/ui/pages/ArticlePage.ts
+Line:  40
+Issue: The Comment textarea has no accessible name: its <label>Comment:</label> is not associated.
+Fix:   Keep the scoped role with its reason; markup request to GAD: `<label for="body">` | MANUAL-FIX
+
+M2 Uniqueness & composition (R5–R8)
+  R5 ✅ no .first()/.last()/.nth()     R6 ✅ the duplicated "Add Comment" is told apart by region scope
+  R7 ✅ no collection iterated         R8 ✅ no strict-mode silencing; unscoped role count=2 was fixed by scope
+
+M3 Action & read semantics (R9–R12)
+  R9 ✅ click() on buttons, fill() on the textarea      R10 ✅ no force / dispatchEvent / evaluate
+  R11 ✅ Locator only, no handles                        R12 ✅ response.json() captures {commentId} for step 5 and cleanup
+
+M4 Wait strategy (R13–R16)
+  R13 ✅ no waitForTimeout / sleep
+  R14 ✅ login (fixture) → greeting.waitFor() · open panel → heading toBeVisible · Save →
+         waitForResponse(POST /api/comments) registered before the click + alert toHaveText ·
+         reload → web-first toHaveText on the card fields
+  R15 ✅ toBeEnabled() on addCommentButton is step 1's oracle (the button is rendered disabled), not a redundant pre-click wait
+  R16 ✅ no expect.soft
+
+M5 Polling & timeouts (R17–R20)
+  N/A — no polling; no custom timeouts (runner defaults).
+
+Violations: 1 (0 ERROR · 1 WARNING) — auto-applied 0 · manual 1 (markup request, out of the repo)
+Level for TC10 scope: 4 — Bounded & diagnosable (pending M6 evidence in raw/run-stability.txt)
