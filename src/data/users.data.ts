@@ -26,3 +26,7 @@ export const MASKED_LASTNAME = '****';
 /** Author name as GAD renders it to an anonymous visitor: `<firstname> ****`. */
 export const publicName = (user: Pick<User, 'firstname'>): string =>
   `${user.firstname} ${MASKED_LASTNAME}`;
+
+/** Author name as GAD renders it to a signed-in visitor: `<firstname> <lastname>` (nothing masked). */
+export const fullName = (user: Pick<User, 'firstname' | 'lastname'>): string =>
+  `${user.firstname} ${user.lastname}`;

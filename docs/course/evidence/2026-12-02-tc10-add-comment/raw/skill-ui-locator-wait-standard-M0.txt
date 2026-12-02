@@ -1,0 +1,57 @@
+Run 2 · Stage 3a Locators · ui-locator-wait-standard M0 Interaction Assessment (read-only) + live DOM observation
+Date: 2026-12-02 · Scope: ArticlePage (src/ui/pages/ArticlePage.ts) + elements the TC10 handoff touches
+Input consumed (handoff steps): open article → "Add Comment" enabled · click "Add Comment" → panel
+"Add New Comment", empty field · type {commentBody} · click "Save" → 201 + "Comment was created" ·
+reload → card {commentId} text/author
+
+[ui-locator-wait-standard] INTERACTION ASSESSMENT
+─────────────────────────────────────────
+Site: GAD     Test-id contract: data-testid (playwright.config.ts testIdAttribute, ADR-005)     Level: 3 — Synchronised (existing ArticlePage)
+  Locators: 6 total · tier 1–7 3 (50%) · CSS/XPath 3 (3 justified) · positional 0
+            title/body/author = getByTestId (tier 1) · commentCard/commentField = CSS with `// locator:` (tier 8, R3 iteration 3)
+            · commentAuthor = role link inside commentField
+  Waits:    fixed 0 · explicit 3 (TC9 web-first toHaveText) · condition-based 0 · redundant 0
+  Blockers to level 4 for TC10 (elements not in any Page Object yet — NEEDED):
+    - "Add Comment" is rendered twice for a signed-in user (menu #add-new-comment, page #add-new) →
+      an unscoped getByRole resolves to 2 elements → M2 / R5–R8 (scope to the comments region)
+    - Comment textarea has no accessible name (its <label> is not associated) → getByLabel = 0 →
+      M1 / R1 markup request; scoped role inside the panel meanwhile (R2 reason)
+    - Save is a state-changing action → its terminal state (201 + alert text) must be awaited → M4 / R14
+    - "Add Comment" is rendered `disabled` and enabled by script → wait toBeEnabled before clicking → M4 / R14
+Recommended next mode: M2 (uniqueness) then M4 (waits) — after Gate L
+
+── Live DOM observation (read-only script observe-dom.cjs, signed in with the seeded TEST_USERNAME
+   account — student approval in Stage 3a; no Save clicked, no data created). Output verbatim:
+
+── signed in, /article.html?id=1, panel closed
+getByTestId('article-title')                                             count=1
+getByRole('button', { name: 'Add Comment' })                             count=2
+getByRole('button', { name: 'Add Comment', exact: true })                count=2
+locator('#add-new')                                                      count=1
+locator('#add-new-comment')                                              count=1
+locator('#containerComments').getByRole('button', { name: 'Add Comment' }) count=0
+locator('#containerCommentsQuickMenu').getByRole('button', { name: 'Add Comment' }) count=1
+  #add-new[0] ancestor-with-id=containerCommentsQuickMenu disabled=false visible=true
+  #add-new-comment[0] ancestor-with-id=menu-main-gui disabled=false visible=true
+getByRole('heading', { name: 'Add New Comment' })                        count=0
+  heading visible before click = false
+getByRole('textbox')                                                     count=0
+getByRole('button', { name: 'Save' })                                    count=0
+getByTestId('alert-popup')                                               count=1
+getByRole('alert')                                                       count=1
+── after click on the page "Add Comment" button (panel open, nothing typed, no Save)
+  heading visible after click = true
+panel ariaSnapshot:
+- heading "Add New Comment" [level=2]
+- text: "Comment:"
+- textbox
+- button "Save"
+- button "Cancel"
+- button "×"
+getByRole('textbox') (visible page)                                      count=1
+getByRole('textbox', { name: 'Comment:' })                               count=0
+getByLabel('Comment:')                                                   count=0
+locator('.add-new-panel').getByRole('textbox')                           count=1
+getByRole('button', { name: 'Save' })                                    count=1
+locator('.add-new-panel').getByRole('button', { name: 'Save' })          count=1
+  textarea value = ""

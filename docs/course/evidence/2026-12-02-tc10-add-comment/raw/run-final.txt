@@ -1,0 +1,15 @@
+$ npm run typecheck
+
+> playwright-automation-template@1.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+
+$ npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --workers=1 --retries=0
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (1.8s)
+
+  1 passed (3.0s)
+exit=0

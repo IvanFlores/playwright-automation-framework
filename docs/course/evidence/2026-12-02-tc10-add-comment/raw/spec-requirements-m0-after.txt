@@ -1,0 +1,47 @@
+Run 1 · Stage 1b (re-assess) · spec-requirements-standard M0 Assess (read-only) on TC10 after fixes
+Date: 2026-12-02 · Scope: TC10 only · File state: draft v2 (Change log "M1 → M0 fixes")
+
+Rules passed: Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13
+N/A rules: none
+
+Open TBDs (block the Ready grade whatever the score — M1 step 3):
+  - TBD-1 commentAuthor: author name GAD renders to a SIGNED-IN viewer.
+      The rendered value cannot be read without signing in, and run-1 constraint 3 forbids
+      submitting forms (the login form included) while observing. M2 step 2 requires "the rendered
+      value as the test's user sees it", so the value stays TBD.
+      Candidate from the GAD server source (not a rendered observation):
+      renders/custom.render.js:57-63 masks `lastname` only when the request has no `id` cookie
+      → a signed-in viewer would see `{firstname} {lastname}`.
+
+[spec-requirements-standard] ASSESSMENT
+─────────────────────────────────────────
+File: docs/test-cases/gad/comments-test-cases.md
+TC10  100%  Needs refinement (1 TBD)   top gaps: none
+Not migrated: none (target TC only)
+Average: 100%   Ready: 0/1
+Most frequent gaps: none
+Recommended next mode: resolve TBD-1, then M4 on TC10
+
+Score: passed weight 31 / total weight 31.
+Before → after: 68% Needs refinement → 100% Needs refinement (TBD-1 open)
+
+── Re-assessment after Gate A (TBD-1 resolved by the user-approved observation) ────────────
+Date: 2026-12-02 · File state: draft v3 (Change log "Gate A") + M4 handoff appended
+
+Rules passed: Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13
+N/A rules: none
+Open TBDs: none
+
+[spec-requirements-standard] ASSESSMENT
+─────────────────────────────────────────
+File: docs/test-cases/gad/comments-test-cases.md
+TC10  100%  Ready   top gaps: none
+Not migrated: none (target TC only)
+Average: 100%   Ready: 1/1
+Most frequent gaps: none
+Recommended next mode: M4 on TC10 (done — handoff appended)
+
+[spec-requirements-standard] REFINED — TC10
+Score: 68% → 100%   Grade: Needs refinement → Ready
+Changes: Q5 step split · Q6 exact Save oracle + failure states · Q8 card identified by {commentId} · Q13 {commentId} captured · TBD-1 author oracle observed · TBD-2 reload step
+Open questions: none blocking (product race reported in run1-specify.md §8)

@@ -1,0 +1,14 @@
+Run 2 · Stage 3b Act · pom-architect Review (prompt name: ui-pom-standard)
+Date: 2026-12-02 · Files: src/ui/pages/ArticlePage.ts · tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts
+
+Rule 1 BasePage            ✅ ArticlePage extends BasePage
+Rule 2 Locators as getters ✅ alert, addCommentButton, newCommentHeading, commentInput, saveCommentButton (+ private newCommentPanel)
+Rule 3 Actions as methods  ✅ openNewCommentPanel(), typeComment(body), saveComment(), reload(); the spec performs no click/fill
+Rule 4 No page.* in spec   ✅ the spec only uses fixtures, PO getters/actions and test.step
+Rule 5 navigate() baseURL  ✅ signedInArticlePage uses navigate('/article.html?id=…') (relative)
+Rule 6 expect() only in specs ✅ grep "expect(" in src/ui, src/api → 0; saveComment() returns status + body, the spec asserts them
+Rule 7 Folder placement    ✅ src/ui/pages/ArticlePage.ts
+Rule 8 No test data in POs ✅ only UI labels ("Add Comment", "Save", "Add New Comment"); comment text comes from the spec
+
+[pom-architect] REVIEW COMPLETE
+Violations found: 0 · Auto-applied: 0 · Manual: none

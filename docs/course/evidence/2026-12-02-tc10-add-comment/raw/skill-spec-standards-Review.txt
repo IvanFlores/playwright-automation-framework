@@ -1,0 +1,15 @@
+Run 2 · Stage 4 Assert · spec-standards Review (prompt name: spec-organisation-standard)
+Date: 2026-12-02 · File: tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts
+
+R1 FOLDER_STRUCTURE              ✅ tests/ui/regression/comments/ (suite = TC Suite field; feature = comments)
+R2 FILE_NAMING_CONVENTION        ✅ TC10-add-comment-through-ui.spec.ts
+R3 DESCRIBE_MATCHES_FEATURE      ✅ 'Comments'
+R4 TC_ID_NAMING_CONVENTION       ✅ 'TC10: adds a comment to an article through the UI' (N matches the file)
+R5 USE_TEST_STEP                 ✅ 5 test.step blocks, one per TC step; step 4 returns the comment for step 5
+
+Conflict reported (prompt vs skill): guide prompt 2 places specs in
+`tests/ui/<suite>/sites/<site>/<feature>/`; spec-standards R1 and the repo use
+`tests/ui/{suite}/{feature}/`. Prompt constraint 1 + skill precedence → the skill's path is used.
+
+[spec-standards] REVIEW COMPLETE
+Violations found: 0 · Auto-applied: 0

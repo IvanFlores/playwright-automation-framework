@@ -1,0 +1,28 @@
+Run 2 · Stage 2 Arrange · lifecycle-architect Add (prompt name: api-setup-teardown-standard Add mode)
+Date: 2026-12-02 · Resource: Comment (already in the API layer)
+
+Step 0 — src/api/client/ApiClient.ts exists; R1 (only request.* caller) ✅ · R11 (ensureOk throws) ✅
+Step 1 — parameters (inferred from the TC10 handoff):
+  resourceName: Comment · basePath: /api/comments · operations needed: delete (create is done by the UI)
+  needsAuth: yes (workerUser token) · needsMock: no
+Reuse inventory (nothing new in src/api/):
+  REUSE  src/api/endpoints/comments.endpoints.ts   CommentsEndpoints.base / byId
+  REUSE  src/api/models/comment.model.ts           Comment (id, article_id, user_id, body, date)
+  REUSE  src/api/controllers/CommentController.ts  delete(id)  (create(), getAll() not used by TC10)
+  REUSE  src/fixtures/index.ts                     workerUser (worker), createdArticle (test), clientWithToken()
+  NEW    src/fixtures/index.ts                     cleanComments  — state fixture; teardown deletes the
+                                                   ids of comments created during the test (proposal)
+  NEW    src/fixtures/index.ts                     signedInArticlePage — page fixture (proposal)
+Fixture decision table check (R8):
+  cleanComments → "clean<Resource>: verify a clean initial state + clean up after the test; provides
+  the controller instance". TC10 needs the cleanup half only (the creation is the behaviour under
+  test). Name kept; it provides CommentController as the table says.
+R4 (teardown mirrors setup): the create happens in the UI, so the matching delete must take the id
+  from the POST /api/comments 201 response observed during the test (proposal for Gate B).
+R10 (token refresh): not applicable — GAD tokens are stateless JWTs (GAD repo helpers/jwtauth.js;
+  spec-data-standard "GAD facts": older tokens stay valid). workerUser already re-logs in before its
+  own teardown.
+
+[lifecycle-architect] SCAFFOLD PLAN — Add (no new API files; fixtures pending Gate B)
+─────────────────────────────────────────────
+Updated (planned): src/fixtures/index.ts

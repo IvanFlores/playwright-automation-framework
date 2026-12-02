@@ -1,4 +1,4 @@
-import { APIRequestContext, test as base, expect } from '@playwright/test';
+import { APIRequestContext, Response, test as base, expect } from '@playwright/test';
 import { LoginPage } from '@pages/LoginPage';
 import { HomePage } from '@pages/HomePage';
 import { ArticlesPage } from '@pages/ArticlesPage';
@@ -9,6 +9,7 @@ import { ArticleController } from '@api/controllers/ArticleController';
 import { CommentController } from '@api/controllers/CommentController';
 import { PostController } from '@api/controllers/PostController';
 import { UserController } from '@api/controllers/UserController';
+import { CommentsEndpoints } from '@api/endpoints/comments.endpoints';
 import { Article } from '@api/models/article.model';
 import { Comment } from '@api/models/comment.model';
 import { WorkerUser } from '@api/models/user.model';
@@ -24,10 +25,12 @@ type Fixtures = {
   homePage: HomePage;
   articlesPage: ArticlesPage;
   articlePage: ArticlePage;
+  signedInArticlePage: ArticlePage;
   postController: PostController;
   articleController: ArticleController;
   createdArticle: Article;
   createdComment: Comment;
+  cleanComments: CommentController;
 };
 
 type WorkerFixtures = {
@@ -98,6 +101,20 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
     await use(articlePage);
   },
 
+  // Auth required: signs in as `workerUser` through the login form, then opens the article created by
+  // the precondition, where the "Add Comment" button is enabled only for a signed-in user (TC10 P3).
+  // spec-data: R15 — second session for workerUser on purpose (Gate B, 2026-12-02): the UI sign-in is
+  // the user flow under test, and GAD tokens are stateless JWTs, so workerUser's API token stays valid.
+  signedInArticlePage: async ({ page, workerUser, createdArticle }, use) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.navigate('/login/');
+    await loginPage.login(workerUser.email, workerUser.password);
+    await loginPage.greeting.waitFor(); // terminal state of the login: the signed-in greeting
+    const articlePage = new ArticlePage(page);
+    await articlePage.navigate(`/article.html?id=${createdArticle.id}`);
+    await use(articlePage);
+  },
+
   // ── API lifecycle fixtures (lifecycle-architect) ─────────────────────────────
 
   // Controller fixture for the `api` project (JSONPlaceholder, read/echo only — nothing to clean up).
@@ -154,6 +171,35 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
     );
     await use(comment);
     await controller.delete(comment.id);
+  },
+
+  // Postcondition for comments the test creates through the UI (the creation is the behaviour under
+  // test, so no fixture can create them first). Records the id of every `POST /api/comments` 201 the
+  // test's page receives and deletes exactly those ids after use() — also when an assertion failed.
+  // Depends on `createdArticle`, so the comments are deleted before their article (GAD never cascades).
+  cleanComments: async ({ page, request, workerUser, createdArticle }, use) => {
+    void createdArticle; // dependency only: teardown order comment → article
+    const controller = new CommentController(clientWithToken(request, workerUser.token));
+    const createdIds: Promise<number | undefined>[] = [];
+    const recordCreatedComment = (response: Response) => {
+      const isCommentCreate =
+        response.request().method() === 'POST' &&
+        new URL(response.url()).pathname === CommentsEndpoints.base;
+      if (isCommentCreate && response.status() === 201) {
+        createdIds.push(
+          response
+            .json()
+            .then((comment: Comment) => comment.id)
+            .catch(() => undefined),
+        );
+      }
+    };
+    page.on('response', recordCreatedComment);
+    await use(controller);
+    page.off('response', recordCreatedComment);
+    for (const id of await Promise.all(createdIds)) {
+      if (id !== undefined) await controller.delete(id);
+    }
   },
 });
 

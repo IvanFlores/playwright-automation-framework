@@ -1,0 +1,49 @@
+Run 1 · Stage 1b · spec-requirements-standard M0 Assess (read-only) on the M1 draft of TC10
+Date: 2026-12-02 · Scope: TC10 only (prompt constraint 2) · File state: M1 draft v1
+
+[spec-requirements-standard] WARNING — ONE_ACTION_PER_STEP (Q5)
+File:  docs/test-cases/gad/comments-test-cases.md
+TC:    TC10 · step 3
+Issue: Step 3 has two actions ("Type {commentBody}" and "click Save") sharing one oracle.
+Fix:   Split into "Type" (oracle: field value) and "Click Save" (oracle: confirmation). [MANUAL]
+
+[spec-requirements-standard] ERROR — EXACT_ORACLE (Q6)
+File:  docs/test-cases/gad/comments-test-cases.md
+TC:    TC10 · step 3
+Issue: "the comment is listed under the article" is presence only, and the asynchronous Save names
+       no failure state.
+Fix:   Oracle = exact message "Comment was created" + 201 response carrying {commentBody};
+       failure state = "Comment was not created". The listing moves to its own step with exact
+       text/author values. [MANUAL]
+
+[spec-requirements-standard] ERROR — VERIFIABLE_ORACLE (Q8)
+File:  docs/test-cases/gad/comments-test-cases.md
+TC:    TC10 · step 4
+Issue: "the new comment card" has no reference that identifies it among other comments.
+Fix:   Capture {commentId} from the POST /api/comments response of the Save click and identify the
+       card by it. [MANUAL]
+
+[spec-requirements-standard] ERROR — STEP_REFERENCES_VALID (Q13)
+File:  docs/test-cases/gad/comments-test-cases.md
+TC:    TC10 · postconditions
+Issue: Cleanup uses {commentId}, which no step captures; "the comment created in step 3" is a
+       step reference instead of a captured value.
+Fix:   Declare {commentId} as a captured value of the Save step and reference it by name. [MANUAL]
+
+Open TBDs (block the Ready grade whatever the score):
+  - TBD-1 commentAuthor: author name rendered to a signed-in viewer.
+  - TBD-2 Risks/notes: does the comment list refresh after Save without a reload?
+
+N/A rules: none (TC10 changes data, so Q9 applies).
+
+[spec-requirements-standard] ASSESSMENT
+─────────────────────────────────────────
+File: docs/test-cases/gad/comments-test-cases.md
+TC10  68%  Needs refinement   top gaps: Q6, Q8, Q13
+Not migrated: none (target TC only)
+Average: 68%   Ready: 0/1
+Most frequent gaps: Q6 (1) · Q8 (1) · Q13 (1)
+Recommended next mode: M2 on TC10
+
+Score: passed weight 21 / total weight 31 (ERROR 9×3 = 27 + WARNING 4×1 = 4);
+failed Q5 (1) + Q6 (3) + Q8 (3) + Q13 (3) = 10.

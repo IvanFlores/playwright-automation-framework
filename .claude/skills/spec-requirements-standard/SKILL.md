@@ -30,7 +30,7 @@ automatable.
 - TC specifications live in `docs/test-cases/gad/{feature}-test-cases.md` (one file per feature, one
   `###` section per TC). The README "Test cases" table is only the index.
 - Files: `login-test-cases.md` (TC1, TC2) · `home-test-cases.md` (TC3, TC4) ·
-  `articles-test-cases.md` (TC5–TC8) · `comments-test-cases.md` (TC9). A TC listed in the README
+  `articles-test-cases.md` (TC5–TC8) · `comments-test-cases.md` (TC9, TC10). A TC listed in the README
   index without a section is reported as `not migrated`, never as a violation.
 - Read-only TCs that depend on a total other TCs change in parallel (e.g. the article count while
   TC8/TC9 run) must state that dependency (Q10) and read the value in the same step as the check.

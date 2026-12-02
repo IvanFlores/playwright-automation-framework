@@ -1,0 +1,63 @@
+Run 2 · Stage 5 · Teardown proof — TC10
+Date: 2026-12-02 · GAD http://localhost:3001 · Method: the spec annotates userId / articleId / commentId
+(testInfo.annotations); a script reads them from the Playwright JSON report and sends an anonymous
+GET for each id right after the run (GAD answers 404 for deleted users/articles and for soft-deleted
+comments). Script: scratchpad teardown-proof.py (read-only GETs). Output verbatim:
+
+── final run (--workers=1): final.json → 1 test run(s)
+  run status=passed worker=0 annotations={'userId': '28', 'articleId': '307', 'commentId': '379'}
+    GET /api/comments/379 → 404 ✅ removed
+    GET /api/articles/307 → 404 ✅ removed
+    GET /api/users/28 → 404 ✅ removed
+  verdict: ✅ all created data removed
+
+── stability run (--repeat-each=5 --workers=4): stability.json → 5 test run(s)
+  run status=passed worker=0 annotations={'userId': '30', 'articleId': '304', 'commentId': '377'}
+    GET /api/comments/377 → 404 ✅ removed
+    GET /api/articles/304 → 404 ✅ removed
+    GET /api/users/30 → 404 ✅ removed
+  run status=passed worker=1 annotations={'userId': '29', 'articleId': '303', 'commentId': '375'}
+    GET /api/comments/375 → 404 ✅ removed
+    GET /api/articles/303 → 404 ✅ removed
+    GET /api/users/29 → 404 ✅ removed
+  run status=passed worker=2 annotations={'userId': '28', 'articleId': '302', 'commentId': '374'}
+    GET /api/comments/374 → 404 ✅ removed
+    GET /api/articles/302 → 404 ✅ removed
+    GET /api/users/28 → 404 ✅ removed
+  run status=passed worker=3 annotations={'userId': '31', 'articleId': '305', 'commentId': '376'}
+    GET /api/comments/376 → 404 ✅ removed
+    GET /api/articles/305 → 404 ✅ removed
+    GET /api/users/31 → 404 ✅ removed
+  run status=passed worker=4 annotations={'userId': '28', 'articleId': '306', 'commentId': '378'}
+    GET /api/comments/378 → 404 ✅ removed
+    GET /api/articles/306 → 404 ✅ removed
+    GET /api/users/28 → 404 ✅ removed
+  verdict: ✅ all created data removed
+
+── Orphan check (scripts/orphan-check.ts, prefix qa_) ───────────────────────────────────────
+$ npx tsx scripts/orphan-check.ts   # before
+[orphans] http://localhost:3001 prefix 'qa_' — users 6 · articles 0 · comments 0
+{"users":[18,20,21,22,23,24],"articles":[],"comments":[]}
+(taken before the final/stability/HTML runs of this proof)
+$ npm run data:orphans
+[orphans] http://localhost:3001 prefix 'qa_' — users 9 · articles 0 · comments 0
+{"users":[18,20,21,22,23,24,25,26,27],"articles":[],"comments":[]}
+(after final + stability + HTML runs: no new record — the passing runs left nothing behind)
+
+Leftover users explained (none of them is created by a passing TC10 run):
+  18, 20   pre-existing before this exercise (docs/evidence/M7/07-test-execution.md · M8-9/05-test-execution.md)
+  21–24    created by the diagnostic probe run that was cut by GAD crash #1 (EPERM on db.json rename)
+  25–27    created by the stability attempt cut by GAD crash #2 (raw/run-stability-attempt-gad-crash.txt)
+  GAD only lets a user delete itself; their random passwords died with the crashed workers, and the
+  GAD admin gets 401 on DELETE /api/users/{id}. Articles 277–280 and comment 352 from crash #1 were
+  deleted as GAD admin (student approval, 2026-12-02): DELETE → 200 for all five.
+
+Teardown on a FAILED test (run-first.txt, step 4 failure): GET /api/comments?article_id=251 → [],
+GET /api/articles/251 → 404, qa_ comments left: 0 — cleanComments and createdArticle ran anyway.
+
+Unexplained one-off (iteration log #6): a re-run for the HTML report failed in teardown with
+"DELETE /api/comments/334 failed — status 404"; db.json showed comment 334 already `_inactive: true`
+(deleted once). Not reproduced in 47 further runs (probe: one POST response and one DELETE per run).
+Code kept unchanged by student decision.
+
+Verdict: ✅ every user, article and comment created by the final run and the stability run was removed.

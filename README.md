@@ -29,7 +29,7 @@ tests/
   api/                 # API-only specs (api project)
   setup/auth.setup.ts  # optional login-once storageState setup
 scripts/orphan-check.ts  # `npm run data:orphans` — leftover test data in GAD
-docs/test-cases/gad/   # TC specifications (spec-requirements-standard) — TC1–TC9
+docs/test-cases/gad/   # TC specifications (spec-requirements-standard) — TC1–TC10
 docs/prompts/          # course prompts (original + adapted overrides)
 docs/decisions/        # ADRs (required before adding a hub mode)
 docs/evidence/         # skill execution reports and screenshots
@@ -50,8 +50,9 @@ docs/evidence/         # skill execution reports and screenshots
 | TC7 | regression | articles | "Items/Page" limits the list size — [spec](docs/test-cases/gad/articles-test-cases.md) |
 | TC8 | smoke | articles | search finds an article created through the API (pre/postcondition via API) — [spec](docs/test-cases/gad/articles-test-cases.md) |
 | TC9 | regression | comments | article page shows a comment created through the API (pre/postconditions via API) — [spec](docs/test-cases/gad/comments-test-cases.md) |
+| TC10 | regression | comments | a signed-in user adds a comment through the UI; it is listed with its exact text and author (UI-created comment deleted by `cleanComments`) — [spec](docs/test-cases/gad/comments-test-cases.md) |
 
-TC8 and TC9 are tagged `@mutates-data` (`npx playwright test --grep-invert @mutates-data` skips them).
+TC8, TC9 and TC10 are tagged `@mutates-data` (`npx playwright test --grep-invert @mutates-data` skips them).
 
 ### API preconditions and postconditions
 

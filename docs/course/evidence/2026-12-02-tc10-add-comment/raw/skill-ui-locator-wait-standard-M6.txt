@@ -1,0 +1,18 @@
+Run 2 · Stage 5 Run · ui-locator-wait-standard M6 Interaction Verification (executes, never edits code)
+Date: 2026-12-02 · Command (M6 defaults K=5, N=4):
+npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --repeat-each=5 --workers=4 --retries=0 --trace=retain-on-failure
+Output: raw/run-stability.txt
+
+Additional repetitions during diagnosis (not committed as evidence files, results quoted from the run):
+  --repeat-each=10 --workers=1 → 10/10 passed
+  --repeat-each=20 --workers=2 → 20/20 passed (one POST response and one DELETE per run)
+
+Before/after: no previous TC10 run (new test). First run (raw/run-first.txt) failed on an
+assertion value type (article_id "251" vs 251) — a TC oracle issue, not an interaction failure.
+
+[ui-locator-wait-standard] INTERACTION VERIFICATION
+─────────────────────────────────────────
+Scope:   TC10   Project: chromium   repeat=5 workers=4
+Result:  5/5 passed · 0 flaky
+Failures by cause: strict 0 · not-found 0 · actionability 0 · premature 0 · polling 0 · data 0
+Verdict: ✅ DETERMINISTIC

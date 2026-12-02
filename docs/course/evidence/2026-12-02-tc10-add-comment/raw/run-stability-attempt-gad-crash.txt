@@ -1,0 +1,249 @@
+$ npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --repeat-each=5 --workers=4 --retries=0 --trace=retain-on-failure
+
+Running 5 tests using 4 workers
+
+  x  4 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (6ms)
+  x  3 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (6ms)
+  x  2 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (1.4s)
+  x  1 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (1.4s)
+  x  5 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (6ms)
+
+
+  1) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/login/
+    Call log:
+      - navigating to "http://localhost:3001/login/", waiting until "load"
+
+
+       at ..\src\ui\pages\BasePage.ts:9
+
+       7 |   /** Navigates relative to `baseURL` (configured in playwright.config.ts from BASE_URL). */
+       8 |   async navigate(path: string = '/'): Promise<void> {
+    >  9 |     await this.page.goto(path);
+         |                     ^
+      10 |   }
+      11 |
+      12 |   /** Path of the current URL (e.g. `/welcome`), so specs can check where the user is without `page`. */
+        at LoginPage.navigate (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\ui\pages\BasePage.ts:9:21)
+        at Object.signedInArticlePage (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:110:21)
+
+    AggregateError: apiRequestContext.delete: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → DELETE http://localhost:3001/api/articles/303
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InFhX3VzZXItMC0xNzk2MTg2MDM2NTAwLW5tcnhmQGV4YW1wbGUudGVzdCIsImRhdGEiOiJUQkQiLCJpYXQiOjE3OTYxODYwMzYsImV4cCI6MTc5NjE4OTYzNn0.ssBvj_h2MuIc3AttCrndMhIauxxCiFRxyIBnyzN4jx0
+
+        at apiRequestContext.delete: connect ECONNREFUSED ::1:3001
+        at ApiClient.delete (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:33:47)
+        at ArticleController.delete (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\ArticleController.ts:26:30)
+        at Object.createdArticle (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:162:28)
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → POST http://localhost:3001/api/login
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InFhX3VzZXItMC0xNzk2MTg2MDM2NTAwLW5tcnhmQGV4YW1wbGUudGVzdCIsImRhdGEiOiJUQkQiLCJpYXQiOjE3OTYxODYwMzYsImV4cCI6MTc5NjE4OTYzNn0.ssBvj_h2MuIc3AttCrndMhIauxxCiFRxyIBnyzN4jx0
+        - content-type: application/json
+        - content-length: 95
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3001
+        at ApiClient.post (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:23:41)
+        at AuthController.login (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\AuthController.ts:11:48)
+        at Object.exports.test._test.test.extend.workerUser.scope (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:149:62)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/login/
+    Call log:
+      - navigating to "http://localhost:3001/login/", waiting until "load"
+
+
+       at ..\src\ui\pages\BasePage.ts:9
+
+       7 |   /** Navigates relative to `baseURL` (configured in playwright.config.ts from BASE_URL). */
+       8 |   async navigate(path: string = '/'): Promise<void> {
+    >  9 |     await this.page.goto(path);
+         |                     ^
+      10 |   }
+      11 |
+      12 |   /** Path of the current URL (e.g. `/welcome`), so specs can check where the user is without `page`. */
+        at LoginPage.navigate (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\ui\pages\BasePage.ts:9:21)
+        at Object.signedInArticlePage (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:110:21)
+
+    AggregateError: apiRequestContext.delete: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → DELETE http://localhost:3001/api/articles/302
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InFhX3VzZXItMS0xNzk2MTg2MDM2NDE1LWlqM3hkQGV4YW1wbGUudGVzdCIsImRhdGEiOiJUQkQiLCJpYXQiOjE3OTYxODYwMzYsImV4cCI6MTc5NjE4OTYzNn0.41UWiKPscThDOstjfr-soR05HVc7B6gBtKrS6H1SJ08
+
+        at apiRequestContext.delete: connect ECONNREFUSED ::1:3001
+        at ApiClient.delete (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:33:47)
+        at ArticleController.delete (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\ArticleController.ts:26:30)
+        at Object.createdArticle (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:162:28)
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → POST http://localhost:3001/api/login
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InFhX3VzZXItMS0xNzk2MTg2MDM2NDE1LWlqM3hkQGV4YW1wbGUudGVzdCIsImRhdGEiOiJUQkQiLCJpYXQiOjE3OTYxODYwMzYsImV4cCI6MTc5NjE4OTYzNn0.41UWiKPscThDOstjfr-soR05HVc7B6gBtKrS6H1SJ08
+        - content-type: application/json
+        - content-length: 95
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3001
+        at ApiClient.post (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:23:41)
+        at AuthController.login (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\AuthController.ts:11:48)
+        at Object.exports.test._test.test.extend.workerUser.scope (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:149:62)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → POST http://localhost:3001/api/login
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 94
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3001
+        at ApiClient.post (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:23:41)
+        at AuthController.login (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\AuthController.ts:11:48)
+        at Object.exports.test._test.test.extend.workerUser.scope (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:149:62)
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat2\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → POST http://localhost:3001/api/login
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 95
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3001
+        at ApiClient.post (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:23:41)
+        at AuthController.login (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\AuthController.ts:11:48)
+        at Object.exports.test._test.test.extend.workerUser.scope (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:149:62)
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat3\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat3\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat3\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3001
+    connect ECONNREFUSED 127.0.0.1:3001
+    Call log:
+      - → POST http://localhost:3001/api/users
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 195
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3001
+        at ApiClient.post (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\client\ApiClient.ts:23:41)
+        at UserController.create (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\api\controllers\UserController.ts:14:24)
+        at Object.exports.test._test.test.extend.workerUser.scope (C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\src\fixtures\index.ts:141:44)
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat4\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat4\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium-repeat4\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+exit=1
+
+── GAD server console at the moment of the crash (pasted by the student, 2026-12-02, verbatim) ──
+POST /api/login 200 15.359 ms - 240
+POST /api/users 201 155.756 ms - 227
+POST /api/articles 201 37.766 ms - 171
+POST /api/users 201 166.484 ms - 228
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+[Error: EPERM: operation not permitted, rename 'C:\ivanflores\JalaSoft\Projects\Additional\gad-gui-api-demo\db\.~db.json' -> 'C:\ivanflores\JalaSoft\Projects\Additional\gad-gui-api-demo\db\db.json'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: 'C:\ivanflores\JalaSoft\Projects\Additional\gad-gui-api-demo\db\.~db.json',
+  dest: 'C:\ivanflores\JalaSoft\Projects\Additional\gad-gui-api-demo\db\db.json'
+}
+
+Node.js v24.21.0
+
+Classification: environment — GAD's json-server saves db.json with an atomic rename; under
+concurrent writes on Windows the rename fails with EPERM and the unhandled rejection stops the
+server. Every later request is ECONNREFUSED. Not a test, data or locator failure.
+Orphans left by this crash (worker users whose teardown could not reach GAD): users 25, 26, 27.

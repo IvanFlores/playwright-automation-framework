@@ -1,0 +1,40 @@
+$ npm run typecheck
+
+> playwright-automation-template@1.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+
+$ npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --workers=1 --retries=0
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data (1.4s)
+
+
+  1) [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data › 4. Save: GAD creates the comment and confirms it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 251
+    Received: "251"
+
+      43 |         testInfo.annotations.push({ type: 'commentId', description: String(saved.comment.id) });
+      44 |         expect(saved.comment.body).toBe(commentBody);
+    > 45 |         expect(saved.comment.article_id).toBe(createdArticle.id);
+         |                                          ^
+      46 |         await expect(articlePage.alert).toHaveText(commentsData.createdMessage);
+      47 |         return saved.comment;
+      48 |       });
+        at C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:45:42
+        at C:\ivanflores\JalaSoft\Courses\Web Automation\playwright-automation-framework\tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:40:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-regression-comments-TC1-31e6d-o-an-article-through-the-UI-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\ui\regression\comments\TC10-add-comment-through-ui.spec.ts:12:7 › Comments › TC10: adds a comment to an article through the UI @regression @mutates-data 
+exit=1

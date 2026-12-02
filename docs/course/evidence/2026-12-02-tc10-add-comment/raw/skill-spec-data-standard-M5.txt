@@ -1,0 +1,31 @@
+Run 2 · Stage 5 Run · spec-data-standard M5 Robustness Verification (executes, never edits code)
+Date: 2026-12-02 · Scope: TC10 · Project: chromium
+
+Parallel stress: npx playwright test tests/ui/regression/comments/TC10-add-comment-through-ui.spec.ts --project=chromium --repeat-each=5 --workers=4 --retries=0 --trace=retain-on-failure
+  → raw/run-stability.txt (5/5 passed). M5's default is --workers=4 --repeat-each=4; the guide prompt
+    asks for --repeat-each=5 --workers=4, which is stricter, so the prompt's command was used.
+  Previous attempt → raw/run-stability-attempt-gad-crash.txt (GAD crashed: EPERM renaming db.json →
+    every request ECONNREFUSED). Classified "other: environment", not a data failure.
+Environment run: 1 environment available (TEST_ENV=local) → readiness map below.
+Orphan check: scripts/orphan-check.ts before / after the passing runs: 9 users before, 9 after
+  (all explained in raw/teardown-proof.txt); 0 articles, 0 comments.
+
+[spec-data-standard] ENVIRONMENT READINESS — GAD (TC10 scope)
+Environments available: 1 (local)   Mode: readiness map
+E1 ✅ Env.ts selects .env.<TEST_ENV>          E2 ✅ fail-fast validation in Env.ts
+E3 ✅ relative paths in TC and code           E4 ✅ secrets in .env (git-ignored); worker password generated
+E5 ✅ workerUser self-provisioned             E6 ✅ article created per test, no seeded id
+E7 ✅ oracles from created data / dataset     E8 ✅ cleanComments deletes only recorded ids (R12)
+E9 ✅ @mutates-data                           E10 🔧 CI runs one environment (.github/workflows/playwright.yml)
+Ready: 9/10   Next: E10
+
+[spec-data-standard] ROBUSTNESS VERIFICATION
+─────────────────────────────────────────
+Scope:     TC10   Project: chromium
+Parallel:  workers=4 repeat=5 → 5/5 passed · 0 flaky
+Env local: 1/1 passed (raw/run-final.txt)   (readiness map attached — 1 environment)
+Orphans:   0 records created by the verified runs ('qa_'; 9 pre-existing/crash users explained)
+Failures by cause: collision 0 · session 0 · missing-data 0 · order 0 · other 0
+           (excluded, environment: 1 attempt stopped by GAD crash; 1 unexplained teardown 404 in 48 runs)
+Verdict:   ✅ HERMETIC
+           R1 ✅ per-worker identity · R2 ✅ unique prefixed data · R15 justified exception (Gate B)
